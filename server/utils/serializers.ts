@@ -237,7 +237,7 @@ export function serializeRequestDetail(
 
 export function serializeSettings(settings: any): SiteSettingsDTO {
   return {
-    directorateName: settings?.directorateName || 'Direktorat Tim Transformasi Digital',
+    directorateName: settings?.directorateName || 'Direktorat Transformasi Digital',
     universityName: settings?.universityName || 'Universitas Nahdlatul Ulama Yogyakarta',
     tagline: settings?.tagline || '',
     logoUrl: settings?.logoUrl || '',

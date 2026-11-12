@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowRight } from 'lucide-vue-next'
 import type { TeamMemberDTO } from '~/shared/types'
 
 interface TeamResponse {
@@ -30,7 +31,7 @@ usePageSeo({
       :breadcrumbs="[{ label: 'Beranda', to: '/' }, { label: 'Tentang Kami', to: '/tentang' }, { label: 'Tim Kami' }]"
     >
       <template #aside>
-        <p class="text-[13px] text-slate-500">{{ data?.total || 0 }} anggota dipublikasikan</p>
+        <p class="text-[13px] text-slate-500">{{ data?.total || 0 }} anggota tim</p>
       </template>
     </PublicPageHeader>
 
@@ -47,7 +48,7 @@ usePageSeo({
         <EmptyState
           v-else-if="!allMembers.length"
           title="Belum ada anggota tim yang dipublikasikan"
-          description="Data anggota tim akan ditampilkan setelah ditambahkan dan dipublikasikan melalui CMS."
+          description="Data anggota tim akan ditampilkan setelah dipublikasikan."
         />
 
         <template v-else>
@@ -71,6 +72,26 @@ usePageSeo({
             </div>
           </section>
         </template>
+      </div>
+    </section>
+
+    <section class="bg-charcoal text-white" aria-labelledby="team-cta-title">
+      <div class="page-shell py-14 sm:py-16 lg:py-20">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <div v-reveal>
+            <p class="eyebrow-editorial !text-sage">Berkolaborasi</p>
+            <h2 id="team-cta-title" class="mt-4 max-w-2xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.5rem]">
+              Punya tantangan yang perlu dipecahkan bersama?
+            </h2>
+            <p class="mt-4 max-w-xl text-[16px] leading-[1.65] text-white/65">
+              Tim kami bekerja lintas peran—dari memahami proses hingga merawat produk yang digunakan sehari-hari.
+            </p>
+          </div>
+          <AppButton to="/layanan" size="lg">
+            Ajukan Layanan
+            <template #right><ArrowRight :size="16" aria-hidden="true" /></template>
+          </AppButton>
+        </div>
       </div>
     </section>
   </div>

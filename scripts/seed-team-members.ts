@@ -19,34 +19,34 @@ type MemberDefinition = {
 
 const GROUP_DEFINITIONS: GroupDefinition[] = [
   { name: 'Pimpinan', order: 1 },
-  { name: 'Product', order: 2 },
-  { name: 'Engineering', order: 3 },
-  { name: 'Design', order: 4 }
+  { name: 'Produk', order: 2 },
+  { name: 'Rekayasa', order: 3 },
+  { name: 'Desain', order: 4 }
 ]
 
 const MEMBER_DEFINITIONS: MemberDefinition[] = [
-  { name: 'Ujang Fahmi', position: 'Tech Head', group: 'Pimpinan' },
-  { name: 'Nur Muna Nadiya', position: 'Product Manager', group: 'Product' },
-  { name: 'Putri', position: 'Product Manager', group: 'Product' },
-  { name: 'Zhafirah Majdina', position: 'Quality Assurance', group: 'Product' },
-  { name: 'Mardiyah Nurhayati', position: 'Quality Assurance', group: 'Product' },
-  { name: 'Intani Damayanti', position: 'Quality Assurance', group: 'Product' },
-  { name: 'Annurdien Rasyid', position: 'Mobile Engineer', group: 'Engineering' },
-  { name: 'Asrofin Raharjo', position: 'Mobile Engineer', group: 'Engineering' },
-  { name: 'Abdul Basith', position: 'Front End Engineer', group: 'Engineering' },
-  { name: 'Ibnu Adam', position: 'Front End Engineer', group: 'Engineering' },
-  { name: 'Yulianto Andi', position: 'Front End Engineer', group: 'Engineering' },
-  { name: 'Achmad Ibrahim Humam', position: 'Front End Engineer', group: 'Engineering' },
-  { name: "Muhammad Asy'ari Indra Putra", position: 'Front End Engineer', group: 'Engineering' },
-  { name: 'Ibnu Absori Abdul Aziz', position: 'Front End Engineer', group: 'Engineering' },
-  { name: 'Zamahsyari', position: 'Dev Ops', group: 'Engineering' },
-  { name: 'Untara Vivi Cahya', position: 'Back End Engineer', group: 'Engineering' },
-  { name: 'Ahsan Firdaus', position: 'Back End Engineer', group: 'Engineering' },
-  { name: 'Ikhwan Inzaghi', position: 'Back End Engineer', group: 'Engineering' },
-  { name: 'Dhista Ardiansyah', position: 'Back End Engineer', group: 'Engineering' },
-  { name: 'Dimas Mahendra Kusuma', position: 'Back End Engineer', group: 'Engineering' },
-  { name: 'Seto Rahardyanto', position: 'UI-UX Designer', group: 'Design' },
-  { name: 'Ridwan Adjie Santoso', position: 'UI-UX Designer', group: 'Design' }
+  { name: 'Ujang Fahmi', position: 'Kepala Rekayasa', group: 'Pimpinan' },
+  { name: 'Nur Muna Nadiya', position: 'Manajer Produk', group: 'Produk' },
+  { name: 'Putri Afikasari', position: 'Manajer Produk', group: 'Produk' },
+  { name: 'Zhafirah Majdina', position: 'Penjamin Mutu', group: 'Produk' },
+  { name: 'Mardiyah Nurhayati', position: 'Penjamin Mutu', group: 'Produk' },
+  { name: 'Intani Damayanti', position: 'Penjamin Mutu', group: 'Produk' },
+  { name: 'Annurdien Rasyid', position: 'Pengembang Aplikasi Seluler', group: 'Rekayasa' },
+  { name: 'Asrofin Raharjo', position: 'Pengembang Aplikasi Seluler', group: 'Rekayasa' },
+  { name: 'Abdul Basith', position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: 'Ibnu Adam', position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: 'Yulianto Andi', position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: 'Achmad Ibrahim Humam', position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: "Muhammad Asy'ari Indra Putra", position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: 'Ibnu Absori Abdul Aziz', position: 'Pengembang Antarmuka', group: 'Rekayasa' },
+  { name: 'Zamahsyari', position: 'Rekayasa Operasi', group: 'Rekayasa' },
+  { name: 'Untara Vivi Cahya', position: 'Pengembang Sistem', group: 'Rekayasa' },
+  { name: 'Ahsan Firdaus', position: 'Pengembang Sistem', group: 'Rekayasa' },
+  { name: 'Ikhwan Inzaghi', position: 'Pengembang Sistem', group: 'Rekayasa' },
+  { name: 'Dhista Ardiansyah', position: 'Pengembang Sistem', group: 'Rekayasa' },
+  { name: 'Dimas Mahendra Kusuma', position: 'Pengembang Sistem', group: 'Rekayasa' },
+  { name: 'Seto Rahardyanto', position: 'Perancang UI/UX', group: 'Desain' },
+  { name: 'Ridwan Adjie Santoso', position: 'Perancang UI/UX', group: 'Desain' }
 ]
 function normalizeText(value: unknown) {
   return String(value ?? '')

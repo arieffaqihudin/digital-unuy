@@ -26,7 +26,7 @@ export async function sendEmail(input: SendEmailInput) {
   const config = useRuntimeConfig()
   const settings = await SiteSetting.findOne({ key: 'global' }).lean()
   const siteName =
-    settings?.directorateName || 'Direktorat Tim Transformasi Digital UNU Yogyakarta'
+    settings?.directorateName || 'Direktorat Transformasi Digital UNU Yogyakarta'
   const html = renderEmail({
     siteName,
     heading: input.heading,

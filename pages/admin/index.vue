@@ -39,7 +39,7 @@ async function load() {
   try {
     data.value = await requestFetch('/api/admin/dashboard', { query: { period: period.value } })
   } catch (e: any) {
-    error.value = e?.data?.statusMessage || 'Dashboard gagal dimuat.'
+    error.value = e?.data?.statusMessage || 'Dasbor gagal dimuat.'
   } finally {
     loading.value = false
   }
@@ -89,7 +89,7 @@ function avgTime(hours: number | null) {
   return `${(hours / 24).toFixed(1)} hari`
 }
 
-useSeoMeta({ title: 'Dashboard Admin', robots: 'noindex, nofollow' })
+useSeoMeta({ title: 'Dasbor Admin', robots: 'noindex, nofollow' })
 </script>
 
 <template>
@@ -97,7 +97,7 @@ useSeoMeta({ title: 'Dashboard Admin', robots: 'noindex, nofollow' })
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Ringkasan operasional</p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight">Dashboard</h2>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight">Dasbor</h2>
         <p class="mt-1 text-sm text-admin-muted">Pantau permohonan dan tindakan yang perlu diselesaikan.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -201,10 +201,10 @@ useSeoMeta({ title: 'Dashboard Admin', robots: 'noindex, nofollow' })
     <div v-if="can('content.manage')" class="rounded-xl border border-admin-border bg-white p-5">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="text-[16px] font-semibold text-admin-text">Konten Website</p>
-          <p class="mt-0.5 text-[14px] text-admin-muted">Kelola konten publik langsung dari dashboard.</p>
+          <p class="text-[16px] font-semibold text-admin-text">Konten Situs Web</p>
+          <p class="mt-0.5 text-[14px] text-admin-muted">Kelola konten publik langsung dari dasbor.</p>
         </div>
-        <span class="text-[12px] text-slate-400">{{ contentLoading ? 'Memuat…' : 'Terhubung ke CMS' }}</span>
+        <span class="text-[12px] text-slate-400">{{ contentLoading ? 'Memuat…' : 'Terhubung ke sistem konten' }}</span>
       </div>
       <div class="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         <NuxtLink

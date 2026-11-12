@@ -47,6 +47,7 @@ usePageSeo(() => ({
     <HomeEcosystem :platforms="home?.platforms || []" :categories="home?.platformCategories || []" />
     <HomeImpact />
     <HomeRecognition />
+    <HomeRoadmapPreview />
 
     <section class="section-space bg-white" aria-labelledby="services-title">
       <div class="page-shell">
@@ -65,7 +66,7 @@ usePageSeo(() => ({
             <HomeServiceTile :service="service" />
           </div>
         </div>
-        <EmptyState v-else class="mt-10" title="Belum ada layanan" description="Administrator dapat menambahkan layanan melalui dashboard." />
+        <EmptyState v-else class="mt-10" title="Belum ada layanan" description="Administrator dapat menambahkan layanan melalui dasbor." />
       </div>
     </section>
 
@@ -140,6 +141,33 @@ usePageSeo(() => ({
               </NuxtLink>
             </div>
             <EmptyState v-else title="Belum ada publikasi" description="Publikasi yang diterbitkan akan tampil di sini." compact />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden bg-charcoal text-white" aria-labelledby="home-cta-title">
+      <div class="pointer-events-none absolute inset-0 public-grid-pattern opacity-30" aria-hidden="true" />
+      <div class="page-shell relative py-16 sm:py-20 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <div v-reveal>
+            <p class="eyebrow-editorial !text-sage">Langkah berikutnya</p>
+            <h2 id="home-cta-title" class="mt-4 max-w-2xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.035em] text-white sm:text-[2.5rem]">
+              Mulai dari satu kebutuhan, bukan satu aplikasi.
+            </h2>
+            <p class="mt-4 max-w-xl text-[16px] leading-[1.65] text-white/65">
+              Sampaikan kebutuhan unit Anda. Kami akan memetakan alurnya bersama pemilik proses, lalu menentukan solusi yang paling tepat.
+            </p>
+          </div>
+          <div v-reveal="80" class="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+            <AppButton to="/layanan" size="lg">
+              Ajukan Layanan
+              <template #right><ArrowRight :size="16" aria-hidden="true" /></template>
+            </AppButton>
+            <NuxtLink to="/lacak" class="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-lg border border-white/20 px-5 text-[14px] font-semibold text-white/80 transition hover:border-sage hover:text-white">
+              Sudah mengajukan? Lacak permohonan
+              <ArrowRight :size="14" aria-hidden="true" />
+            </NuxtLink>
           </div>
         </div>
       </div>

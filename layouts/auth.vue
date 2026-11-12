@@ -32,7 +32,7 @@ await useAsyncData('auth-layout-site', async () => {
             <img src="/unu-logo.png" alt="Logo Universitas Nahdlatul Ulama Yogyakarta" class="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14" />
             <div>
               <p class="text-[13px] font-bold uppercase leading-tight tracking-[0.08em] text-unu-green">UNU Yogyakarta</p>
-              <p class="mt-1 text-[13px] font-medium leading-snug text-slate-500 sm:text-[14px]">Direktorat Tim Transformasi Digital</p>
+              <p class="mt-1 text-[13px] font-medium leading-snug text-slate-500 sm:text-[14px]">Direktorat Transformasi Digital</p>
             </div>
           </div>
 

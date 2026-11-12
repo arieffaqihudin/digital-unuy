@@ -2,7 +2,7 @@ import type { SiteSettingsDTO } from '~/shared/types'
 import { defaultSeoSettings } from '~/shared/seo'
 
 const defaultSettings: SiteSettingsDTO = {
-  directorateName: 'Direktorat Tim Transformasi Digital',
+  directorateName: 'Direktorat Transformasi Digital',
   universityName: 'Universitas Nahdlatul Ulama Yogyakarta',
   tagline: '',
   logoUrl: '',

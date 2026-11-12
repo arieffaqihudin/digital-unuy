@@ -369,13 +369,20 @@ export interface Paginated<T> {
 
 export const PLATFORM_STATUSES = ['Sudah Rilis', 'Dalam Pengembangan', 'Pilot / Beta'] as const
 
+/** Label publik yang lebih mudah dipahami; nilai di database tetap stabil. */
+export const PLATFORM_STATUS_LABELS: Record<(typeof PLATFORM_STATUSES)[number], string> = {
+  'Sudah Rilis': 'Sudah Rilis',
+  'Dalam Pengembangan': 'Dalam Pengembangan',
+  'Pilot / Beta': 'Uji Coba Terbatas'
+}
+
 export const PLATFORM_AUDIENCES = ['Mahasiswa', 'Dosen', 'Tenaga Kependidikan', 'Pengelola Unit'] as const
 
 export const PLATFORM_CATEGORIES = [
   'Akademik & Pembelajaran',
   'Operasional & Tata Kelola',
   'Pengabdian & Pengembangan Masyarakat',
-  'Platform & Infrastruktur Digital'
+  'Produk & Infrastruktur Digital'
 ]
 
 export const SERVICE_CATEGORIES = [

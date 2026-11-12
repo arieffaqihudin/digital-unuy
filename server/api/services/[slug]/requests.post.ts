@@ -237,12 +237,12 @@ export default defineEventHandler(async (event) => {
       subject: `Permohonan ${ticketNumber} telah diterima`,
       heading: 'Permohonan Anda telah diterima',
       reference: ticketNumber,
-      preheader: `ID permohonan ${ticketNumber} untuk layanan ${service.name}.`,
+      preheader: `Nomor tiket ${ticketNumber} untuk layanan ${service.name}.`,
       bodyHtml: `
         <p>Halo ${escapeHtml(requesterName)},</p>
         <p>Permohonan Anda untuk layanan <strong>${escapeHtml(service.name)}</strong> telah kami terima. Tidak perlu membuat akun untuk melacaknya.</p>
         <table style="width:100%;border-collapse:collapse;margin:20px 0;">
-          <tr><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;color:#68625C;">ID permohonan</td><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;text-align:right;font-weight:700;">${escapeHtml(ticketNumber)}</td></tr>
+          <tr><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;color:#68625C;">Nomor tiket</td><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;text-align:right;font-weight:700;">${escapeHtml(ticketNumber)}</td></tr>
           <tr><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;color:#68625C;">Status awal</td><td style="padding:10px 0;border-bottom:1px solid #E6E1D3;text-align:right;">Diajukan</td></tr>
         </table>
         <p>Simpan tautan aman berikut untuk melihat status, catatan petugas, dan mengirim kelengkapan. Tautan ini bersifat pribadi, jangan dibagikan.</p>

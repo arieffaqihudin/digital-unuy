@@ -60,9 +60,9 @@ const menuGroups: {
   items: { label: string; to: string; icon: any; permission?: Permission }[]
 }[] = [
   {
-    label: 'Dashboard',
+    label: 'Dasbor',
     items: [
-      { label: 'Dashboard', to: '/admin', icon: LayoutDashboard }
+      { label: 'Dasbor', to: '/admin', icon: LayoutDashboard }
     ]
   },
   {
@@ -78,7 +78,7 @@ const menuGroups: {
     ]
   },
   {
-    label: 'Konten Website',
+    label: 'Konten Situs Web',
     items: [
       { label: 'Publikasi', to: '/admin/publikasi', icon: Newspaper, permission: 'content.manage' },
       { label: 'Ekosistem Digital', to: '/admin/ekosistem', icon: Globe2, permission: 'content.manage' },
@@ -315,7 +315,7 @@ useSeoMeta({ robots: 'noindex, nofollow', title: computed(() => `${currentLabel.
                     role="menuitem"
                   >
                     <ExternalLink :size="14" aria-hidden="true" />
-                    Website publik
+                    Situs publik
                   </NuxtLink>
                   <button
                     type="button"

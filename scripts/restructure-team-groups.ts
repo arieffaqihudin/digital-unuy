@@ -10,35 +10,35 @@ const ALLOW_PRODUCTION = process.argv.includes('--allow-production')
 
 const FINAL_GROUPS = [
   { name: 'Pimpinan', slug: 'pimpinan', order: 1 },
-  { name: 'Product', slug: 'product', order: 2 },
-  { name: 'Engineering', slug: 'engineering', order: 3 },
-  { name: 'Design', slug: 'design', order: 4 }
+  { name: 'Produk', slug: 'product', order: 2 },
+  { name: 'Rekayasa', slug: 'engineering', order: 3 },
+  { name: 'Desain', slug: 'design', order: 4 }
 ]
 
 const MEMBER_ASSIGNMENTS: Record<string, { group: string; order: number }> = {
   'Arief Faqihudin, S.T': { group: 'Pimpinan', order: 1 },
   'Ujang Fahmi': { group: 'Pimpinan', order: 2 },
-  'Nur Muna Nadiya': { group: 'Product', order: 1 },
-  Putri: { group: 'Product', order: 2 },
-  'Zhafirah Majdina': { group: 'Product', order: 3 },
-  'Mardiyah Nurhayati': { group: 'Product', order: 4 },
-  'Intani Damayanti': { group: 'Product', order: 5 },
-  'Annurdien Rasyid': { group: 'Engineering', order: 1 },
-  'Asrofin Raharjo': { group: 'Engineering', order: 2 },
-  'Abdul Basith': { group: 'Engineering', order: 3 },
-  'Ibnu Adam': { group: 'Engineering', order: 4 },
-  'Yulianto Andi': { group: 'Engineering', order: 5 },
-  'Achmad Ibrahim Humam': { group: 'Engineering', order: 6 },
-  "Muhammad Asy'ari Indra Putra": { group: 'Engineering', order: 7 },
-  'Ibnu Absori Abdul Aziz': { group: 'Engineering', order: 8 },
-  Zamahsyari: { group: 'Engineering', order: 9 },
-  'Untara Vivi Cahya': { group: 'Engineering', order: 10 },
-  'Ahsan Firdaus': { group: 'Engineering', order: 11 },
-  'Ikhwan Inzaghi': { group: 'Engineering', order: 12 },
-  'Dhista Ardiansyah': { group: 'Engineering', order: 13 },
-  'Dimas Mahendra Kusuma': { group: 'Engineering', order: 14 },
-  'Seto Rahardyanto': { group: 'Design', order: 1 },
-  'Ridwan Adjie Santoso': { group: 'Design', order: 2 }
+  'Nur Muna Nadiya': { group: 'Produk', order: 1 },
+  Putri: { group: 'Produk', order: 2 },
+  'Zhafirah Majdina': { group: 'Produk', order: 3 },
+  'Mardiyah Nurhayati': { group: 'Produk', order: 4 },
+  'Intani Damayanti': { group: 'Produk', order: 5 },
+  'Annurdien Rasyid': { group: 'Rekayasa', order: 1 },
+  'Asrofin Raharjo': { group: 'Rekayasa', order: 2 },
+  'Abdul Basith': { group: 'Rekayasa', order: 3 },
+  'Ibnu Adam': { group: 'Rekayasa', order: 4 },
+  'Yulianto Andi': { group: 'Rekayasa', order: 5 },
+  'Achmad Ibrahim Humam': { group: 'Rekayasa', order: 6 },
+  "Muhammad Asy'ari Indra Putra": { group: 'Rekayasa', order: 7 },
+  'Ibnu Absori Abdul Aziz': { group: 'Rekayasa', order: 8 },
+  Zamahsyari: { group: 'Rekayasa', order: 9 },
+  'Untara Vivi Cahya': { group: 'Rekayasa', order: 10 },
+  'Ahsan Firdaus': { group: 'Rekayasa', order: 11 },
+  'Ikhwan Inzaghi': { group: 'Rekayasa', order: 12 },
+  'Dhista Ardiansyah': { group: 'Rekayasa', order: 13 },
+  'Dimas Mahendra Kusuma': { group: 'Rekayasa', order: 14 },
+  'Seto Rahardyanto': { group: 'Desain', order: 1 },
+  'Ridwan Adjie Santoso': { group: 'Desain', order: 2 }
 }
 
 function normalizeName(value: unknown) {

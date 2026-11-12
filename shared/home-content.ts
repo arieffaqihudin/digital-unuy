@@ -51,16 +51,16 @@ export const heroContent = {
 
 export const impactContent = {
   eyebrow: 'Dampak Transformasi',
-  cta: { label: 'Lihat Dampak Transformasi', to: '/dampak' },
-  source: 'Sumber: presentasi Transformasi Digital UNU Yogyakarta. Bukan data real-time.'
+  cta: { label: 'Baca konteks capaian', to: '/tentang#dampak' },
+  source: 'Sumber: presentasi Transformasi Digital UNU Yogyakarta. Bukan data waktu nyata.'
 }
 
 export const impactMetrics: ImpactMetric[] = [
   {
     value: 88,
     suffix: '%',
-    label: 'Portofolio otomatis',
-    period: 'Smt. Genap 2025/2026',
+    label: 'Portofolio perkuliahan otomatis',
+    period: 'Semester Genap 2025/2026',
     detail: '370 dari 421'
   },
   { value: 652, label: 'Ijazah diterbitkan', period: 'Data 2025' },
@@ -98,12 +98,12 @@ export const approachContent = {
 export const processContent = {
   eyebrow: 'Cara Kami Bekerja',
   heading: 'Kerja transformasi yang terarah.',
-  narrative: 'Setiap inisiatif dimulai dari kebutuhan pengguna, dibangun bersama pemilik proses, dan dievaluasi setelah berjalan.',
+  narrative: 'Setiap inisiatif dimulai dari kebutuhan pengguna, dibangun bersama pemilik proses, dan diukur dampaknya setelah berjalan.',
   steps: [
     { title: 'Memahami', icon: 'search', text: 'Memetakan kebutuhan pengguna, proses, dan data yang sudah ada.' },
     { title: 'Merancang', icon: 'design', text: 'Menyusun alur, antarmuka, dan arsitektur yang mudah digunakan.' },
     { title: 'Membangun', icon: 'build', text: 'Mengembangkan dan menguji sistem bersama pemilik proses.' },
-    { title: 'Mengimplementasikan & Mengevaluasi', icon: 'launch', text: 'Meluncurkan, mendampingi pengguna, lalu mengukur dampaknya.' }
+    { title: 'Menerapkan & Mengukur', icon: 'launch', text: 'Meluncurkan, mendampingi pengguna, lalu mengukur dampaknya.' }
   ]
 }
 
@@ -124,7 +124,7 @@ export const showcaseContent = {
     name: 'Portal Layanan Digital',
     cluster: 'Layanan & Tata Kelola Digital',
     summary: 'Satu pintu untuk mengajukan layanan TI, melacak status, dan membaca panduan.',
-    status: 'Pilot / Beta',
+    status: 'Uji Coba Terbatas',
     cta: { label: 'Buka Portal Layanan', to: '/layanan' }
   },
   screens: [

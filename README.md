@@ -1,6 +1,6 @@
 # Digital UNUY — Website & Digital Service Portal
 
-Website resmi sekaligus **Digital Service Portal** Direktorat Tim Transformasi Digital Universitas Nahdlatul Ulama Yogyakarta.
+Website resmi sekaligus **Digital Service Portal** Direktorat Transformasi Digital Universitas Nahdlatul Ulama Yogyakarta.
 
 Aplikasi ini bukan mockup. Katalog layanan, formulir dinamis, pengajuan, nomor tiket, tracking, dashboard admin, CMS, dokumentasi, pengguna, role, audit log, dan notifikasi operasional terhubung ke MongoDB melalui API server Nuxt/Nitro.
 

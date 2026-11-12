@@ -42,7 +42,7 @@ const initials = (name: string) =>
         <p class="eyebrow-editorial">Tim Transformasi Digital</p>
         <h2 id="team-title" class="section-title mt-4 max-w-md">Orang-orang di balik transformasi.</h2>
         <p class="mt-5 max-w-sm text-[16px] leading-[1.65] text-slate-600">
-          Pimpinan, product, engineering, dan design bekerja dalam satu tim untuk membangun dan merawat produk digital kampus.
+          Pimpinan, pengelola produk, pengembang, dan perancang pengalaman bekerja dalam satu tim untuk membangun dan merawat produk digital kampus.
         </p>
         <ul v-if="groups.length" class="mt-8 max-w-sm border-t border-charcoal/15">
           <li v-for="(group, index) in groups" :key="group.id" class="flex items-baseline gap-4 border-b border-line-warm py-3">

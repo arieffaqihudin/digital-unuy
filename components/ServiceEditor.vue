@@ -126,12 +126,12 @@ function validateLocal() {
   if (form.name.trim().length < 3) return 'Nama layanan minimal 3 karakter.'
   if (form.shortDescription.trim().length < 10) return 'Ringkasan layanan minimal 10 karakter.'
   if (form.description.trim().length < 20) return 'Deskripsi layanan minimal 20 karakter.'
-  if (!fields.value.length) return 'Tambahkan minimal satu field formulir.'
+  if (!fields.value.length) return 'Tambahkan minimal satu kolom formulir.'
   for (const field of fields.value) {
-    if (!field.label?.trim()) return 'Semua field harus memiliki label.'
-    if (!/^[a-z][a-z0-9_]{1,49}$/.test(field.key)) return `Key field "${field.label}" tidak valid.`
+    if (!field.label?.trim()) return 'Semua kolom harus memiliki label.'
+    if (!/^[a-z][a-z0-9_]{1,49}$/.test(field.key)) return `Kunci kolom "${field.label}" tidak valid.`
     if (['select', 'radio'].includes(field.type) && !(field.options || []).length) {
-      return `Field "${field.label}" membutuhkan pilihan.`
+      return `Kolom "${field.label}" membutuhkan pilihan.`
     }
   }
   return ''
@@ -186,7 +186,7 @@ useSeoMeta({ title: props.serviceId ? 'Edit Layanan' : 'Tambah Layanan', robots:
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-5 pb-20 xl:pb-0">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <NuxtLink to="/admin/layanan" class="inline-flex items-center gap-1.5 text-xs font-semibold text-admin-muted hover:text-admin-text"><ArrowLeft :size="14" /> Semua layanan</NuxtLink>
       <div v-if="props.serviceId && form.slug" class="flex items-center gap-3">
@@ -197,8 +197,8 @@ useSeoMeta({ title: props.serviceId ? 'Edit Layanan' : 'Tambah Layanan', robots:
 
     <div v-if="loading" class="space-y-4"><div class="skeleton h-40 rounded-xl" /><div class="skeleton h-96 rounded-xl" /></div>
 
-    <div v-else class="grid gap-5 xl:grid-cols-[1fr_320px] xl:items-start">
-      <div class="space-y-5">
+    <div v-else class="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
+      <div class="min-w-0 space-y-5">
         <div v-if="errorMessage" class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900" role="alert">{{ errorMessage }}</div>
         <div v-if="successMessage" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">{{ successMessage }}</div>
 
@@ -291,7 +291,7 @@ useSeoMeta({ title: props.serviceId ? 'Edit Layanan' : 'Tambah Layanan', robots:
         </section>
       </div>
 
-      <aside class="space-y-4 xl:sticky xl:top-24">
+      <aside class="min-w-0 space-y-4 xl:sticky xl:top-24">
         <div class="rounded-xl border border-admin-border bg-white p-5">
           <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Publikasi</p>
           <div class="mt-4 space-y-3">
@@ -315,7 +315,7 @@ useSeoMeta({ title: props.serviceId ? 'Edit Layanan' : 'Tambah Layanan', robots:
         <div class="rounded-xl border border-admin-border bg-slate-50 p-5">
           <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-unu-green">Ringkasan</p>
           <dl class="mt-3 space-y-2.5 text-xs">
-            <div class="flex justify-between gap-3"><dt class="text-admin-muted">Field formulir</dt><dd class="font-semibold">{{ fields.length }}</dd></div>
+            <div class="flex justify-between gap-3"><dt class="text-admin-muted">Kolom formulir</dt><dd class="font-semibold">{{ fields.length }}</dd></div>
             <div class="flex justify-between gap-3"><dt class="text-admin-muted">Dokumen terkait</dt><dd class="font-semibold">{{ form.documentIds.length }}</dd></div>
             <div class="flex justify-between gap-3"><dt class="text-admin-muted">Versi formulir</dt><dd class="font-semibold">{{ formVersion }}</dd></div>
             <div class="flex justify-between gap-3"><dt class="text-admin-muted">Status</dt><dd class="font-semibold">{{ form.active ? 'Aktif' : 'Nonaktif' }}</dd></div>
@@ -327,6 +327,19 @@ useSeoMeta({ title: props.serviceId ? 'Edit Layanan' : 'Tambah Layanan', robots:
           <p class="mt-2 text-xs leading-5 text-admin-muted">Aktifkan layanan hanya setelah formulir dan konten pendukung siap. Status pengajuan tidak otomatis berarti disetujui.</p>
         </div>
       </aside>
+    </div>
+
+    <div v-if="!loading" class="fixed inset-x-0 bottom-0 z-30 border-t border-admin-border bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-20px_rgba(0,0,0,0.35)] backdrop-blur xl:hidden">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[12px] font-semibold text-admin-text">Formulir v{{ formVersion }}</p>
+          <p class="text-[11px] text-admin-muted">{{ form.active ? 'Aktif di katalog' : 'Belum aktif' }}</p>
+        </div>
+        <AppButton :loading="saving" @click="save">
+          <template #left><Save :size="15" /></template>
+          Simpan
+        </AppButton>
+      </div>
     </div>
   </div>
 </template>

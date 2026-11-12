@@ -396,7 +396,7 @@ const metricSchema = new Schema(
 const siteSettingSchema = new Schema(
   {
     key: { type: String, default: 'global', unique: true },
-    directorateName: { type: String, default: 'Direktorat Tim Transformasi Digital' },
+    directorateName: { type: String, default: 'Direktorat Transformasi Digital' },
     universityName: { type: String, default: 'Universitas Nahdlatul Ulama Yogyakarta' },
     tagline: { type: String, default: '' },
     logoUrl: { type: String, default: '' },

@@ -103,7 +103,7 @@ usePageSeo(() => ({
           </div>
           <div class="rounded-2xl border border-line-warm bg-ivory p-5">
             <div class="flex items-center gap-2 text-xs font-semibold"><Info :size="15" class="text-gold-dark" aria-hidden="true" /> Catatan akses</div>
-            <p class="mt-2 text-xs leading-5 text-ink-muted">Dokumen ini dinyatakan publik. Jika dokumen ditarik dari publikasi, tautan unduhan akan berhenti berfungsi.</p>
+            <p class="mt-2 text-xs leading-5 text-ink-muted">Dokumen ini dapat diakses publik. Tautan unduhan dapat berhenti berfungsi jika dokumen diperbarui atau ditarik dari publikasi.</p>
           </div>
         </aside>
       </div>
