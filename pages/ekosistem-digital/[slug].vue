@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowLeft, ArrowUpRight } from 'lucide-vue-next'
+import { PLATFORM_STATUS_LABELS } from '~/shared/types'
 import type { DigitalPlatformDTO } from '~/shared/types'
 import { softwareLd } from '~/shared/seo-schema'
 
@@ -59,7 +60,7 @@ usePageSeo({
           <div class="flex flex-wrap items-center gap-2 lg:justify-end">
             <span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wide" :class="statusClasses[platform.status] || 'border-admin-border bg-slate-50 text-slate-600'">
               <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-              {{ platform.status }}
+              {{ PLATFORM_STATUS_LABELS[platform.status] || platform.status }}
             </span>
             <AppButton v-if="platform.url" :href="platform.url" target="_blank" rel="noopener noreferrer" size="sm">
               Buka Produk <template #right><ArrowUpRight :size="14" aria-hidden="true" /></template>

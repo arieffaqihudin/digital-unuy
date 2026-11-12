@@ -110,12 +110,12 @@ function onFile(field: FormField, file: File | null) {
   }
   const maxMB = Math.min(field.fileMaxMB || 10, 10)
   if (file.size > maxMB * 1024 * 1024) {
-    errors.value[field.key] = `Ukuran file maksimal ${maxMB} MB.`
+    errors.value[field.key] = `Ukuran berkas maksimal ${maxMB} MB.`
     files[field.key] = null
     return
   }
   if (field.accept?.length && !field.accept.includes(file.type)) {
-    errors.value[field.key] = 'Tipe file tidak diizinkan untuk field ini.'
+    errors.value[field.key] = 'Tipe berkas tidak diizinkan untuk kolom ini.'
     files[field.key] = null
     return
   }
@@ -152,7 +152,7 @@ async function submit() {
       headers: { 'x-idempotency-key': idempotencyKey.value }
     })
     submitted.value = result
-    toast.success('Permohonan terkirim', `ID permohonan ${result.ticketNumber}.`)
+    toast.success('Permohonan terkirim', `Nomor tiket ${result.ticketNumber}.`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } catch (error: any) {
     const serverErrors = error?.data?.data?.errors || error?.data?.errors
@@ -185,9 +185,9 @@ async function copyTicket() {
   if (!submitted.value?.ticketNumber || !import.meta.client) return
   try {
     await navigator.clipboard.writeText(submitted.value.ticketNumber)
-    toast.success('ID disalin', 'Simpan ID permohonan untuk pelacakan.')
+    toast.success('Nomor tiket disalin', 'Simpan nomor tiket untuk pelacakan.')
   } catch {
-    toast.warning('Tidak dapat menyalin', 'Salin ID secara manual dari halaman ini.')
+    toast.warning('Tidak dapat menyalin', 'Salin nomor tiket secara manual dari halaman ini.')
   }
 }
 
@@ -224,14 +224,14 @@ useSeoMeta({
                 <CheckCircle2 :size="25" aria-hidden="true" />
               </span>
               <h2 class="mt-5 text-2xl font-semibold text-white sm:text-3xl">Permohonan berhasil diajukan</h2>
-              <p class="mt-2 text-sm leading-6 text-white/60">Simpan ID permohonan dan tautan pelacakan berikut. Tidak perlu membuat akun untuk memantau permohonan.</p>
+              <p class="mt-2 text-sm leading-6 text-white/60">Simpan nomor tiket dan tautan pelacakan berikut. Tidak perlu membuat akun untuk memantau permohonan.</p>
             </div>
             <div class="p-6 sm:p-8">
               <div class="grid gap-4 sm:grid-cols-2">
                 <div class="rounded-xl border border-line-warm bg-ivory p-4">
-                  <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">ID Permohonan</p>
+                  <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">Nomor tiket</p>
                   <p class="mt-2 break-all text-lg font-bold tracking-wide">{{ submitted.ticketNumber }}</p>
-                  <button type="button" class="mt-2 text-[12px] font-semibold text-unu-green underline-offset-4 hover:underline" @click="copyTicket">Salin ID</button>
+                  <button type="button" class="mt-2 text-[12px] font-semibold text-unu-green underline-offset-4 hover:underline" @click="copyTicket">Salin nomor tiket</button>
                 </div>
                 <div class="rounded-xl border border-line-warm bg-ivory p-4">
                   <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted">Status awal</p>
@@ -277,9 +277,9 @@ useSeoMeta({
               <div>
                 <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-gold-dark">Formulir</p>
                 <h2 class="mt-1 text-lg font-semibold">{{ service.name }}</h2>
-                <p class="mt-1 text-[14px] leading-5 text-slate-500">Field bertanda <span class="font-bold text-red-700">*</span> wajib diisi.</p>
+                <p class="mt-1 text-[14px] leading-5 text-slate-500">Kolom bertanda <span class="font-bold text-red-700">*</span> wajib diisi.</p>
               </div>
-              <span class="rounded-full bg-slate-100 px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-slate-500">{{ visibleFields.length }} field</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-slate-500">{{ visibleFields.length }} kolom</span>
             </div>
 
             <div v-if="submitError" class="mt-5 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-4 text-xs leading-5 text-red-900" role="alert">

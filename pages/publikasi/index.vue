@@ -67,7 +67,7 @@ usePageSeo({
       :breadcrumbs="[{ label: 'Beranda', to: '/' }, { label: 'Publikasi' }]"
     >
       <template #aside>
-        <p class="max-w-[250px] text-[14px] leading-5 text-slate-500">Artikel berstatus draft tidak ditampilkan di website publik.</p>
+        <p class="max-w-[250px] text-[14px] leading-5 text-slate-500">Catatan praktik, keputusan, dan pembelajaran dari perjalanan transformasi digital.</p>
       </template>
     </PublicPageHeader>
 
@@ -115,6 +115,13 @@ usePageSeo({
         </template>
 
         <Pagination v-if="totalPages > 1" :page="page" :total-pages="totalPages" class="mt-10" @update:page="page = $event" />
+
+        <div class="mt-10 flex flex-col gap-4 border-t border-line-warm pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-xl text-[14px] leading-6 text-slate-600">
+            Tertarik melihat bagaimana catatan ini menjadi produk dan layanan nyata? Jelajahi ekosistem digital kampus.
+          </p>
+          <AppButton to="/ekosistem-digital" variant="secondary" size="sm">Jelajahi Ekosistem</AppButton>
+        </div>
       </div>
     </section>
   </div>

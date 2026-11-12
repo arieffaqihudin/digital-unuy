@@ -58,10 +58,10 @@ export const PLATFORM_CATEGORY_SEED: PlatformCategorySeed[] = [
     order: 3
   },
   {
-    name: 'Platform & Infrastruktur Digital',
+    name: 'Produk & Infrastruktur Digital',
     slug: 'platform-infrastruktur-digital',
     description:
-      'Platform dan layanan pendukung yang memudahkan unit kerja membangun, mengelola, dan mengintegrasikan kebutuhan digital universitas.',
+      'Produk dan layanan pendukung yang memudahkan unit kerja membangun, mengelola, dan mengintegrasikan kebutuhan digital universitas.',
     order: 4
   }
 ]
@@ -77,7 +77,8 @@ export const LEGACY_PLATFORM_CATEGORY_MAP: Record<string, string> = {
   'Akademik & Pembelajaran': 'akademik-pembelajaran',
   'Operasional & Tata Kelola': 'operasional-tata-kelola',
   'Pengabdian & Pengembangan Masyarakat': 'pengabdian-pengembangan-masyarakat',
-  'Platform & Infrastruktur Digital': 'platform-infrastruktur-digital'
+  'Platform & Infrastruktur Digital': 'platform-infrastruktur-digital',
+  'Produk & Infrastruktur Digital': 'platform-infrastruktur-digital'
 }
 
 const METRIC_SOURCE = 'Presentasi Transformasi Digital UNU Yogyakarta'
@@ -122,7 +123,7 @@ export const PLATFORM_SEED: PlatformSeed[] = [
     ]
   },
   {
-    name: 'Sistem Ijazah Generator',
+    name: 'Sistem Penerbitan Ijazah',
     slug: 'sistem-ijazah-generator',
     description:
       'Mempercepat penyiapan dan penerbitan ijazah dengan data kelulusan yang konsisten.',
@@ -213,21 +214,21 @@ export const PLATFORM_SEED: PlatformSeed[] = [
     features: 'Perencanaan kegiatan\nData mitra\nMonitoring\nLuaran kegiatan'
   },
   {
-    name: 'Website Builder',
+    name: 'Pembangun Situs Web',
     slug: 'website-builder',
     description:
-      'Memudahkan unit kerja membangun dan mengelola website resmi secara mandiri.',
+      'Memudahkan unit kerja membangun dan mengelola situs web resmi secara mandiri.',
     categorySlug: 'platform-infrastruktur-digital',
     status: 'Dalam Pengembangan',
     audiences: ['Pengelola Unit'],
     order: 8,
-    problem: 'Pembuatan website unit kerja membutuhkan waktu karena bergantung pada pengembangan teknis.',
-    solution: 'Pembangun website dengan komponen dan tata kelola konten yang siap digunakan.',
-    benefits: 'Mempercepat peluncuran website unit kerja dengan identitas dan struktur yang konsisten.',
+    problem: 'Pembuatan situs web unit kerja membutuhkan waktu karena bergantung pada pengembangan teknis.',
+    solution: 'Pembangun situs web dengan komponen dan tata kelola konten yang siap digunakan.',
+    benefits: 'Mempercepat peluncuran situs web unit kerja dengan identitas dan struktur yang konsisten.',
     features: 'Templat halaman\nPengelolaan konten\nIdentitas unit'
   },
   {
-    name: 'Form Builder',
+    name: 'Pembangun Formulir',
     slug: 'form-builder',
     description:
       'Memungkinkan unit kerja menyusun formulir digital tanpa pengembangan teknis.',
@@ -241,7 +242,7 @@ export const PLATFORM_SEED: PlatformSeed[] = [
     features: 'Komponen isian\nValidasi\nPublikasi formulir'
   },
   {
-    name: 'Shortlink',
+    name: 'Pemendek Tautan',
     slug: 'shortlink',
     description:
       'Menyederhanakan tautan resmi kampus untuk dibagikan dan dipantau.',

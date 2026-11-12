@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { impactMetrics } from '~/shared/home-content'
+import { PLATFORM_STATUS_LABELS } from '~/shared/types'
 import type { DigitalPlatformDTO, PlatformCategoryDTO, TeamMemberDTO } from '~/shared/types'
 
 interface PageResponse {
@@ -53,11 +55,7 @@ const { formatDate, formatNumber } = useFormat()
 
 const page = computed(() => data.value?.page || null)
 const categories = computed(() => data.value?.platforms?.categories || [])
-const aboutMetrics = [
-  { value: 88, suffix: '%', label: 'Portofolio perkuliahan otomatis', period: 'Semester Genap 2025/2026' },
-  { value: 652, label: 'Ijazah diterbitkan', period: 'Data 2025' },
-  { value: 2141, label: 'Dokumen digital dikelola', period: 'Data 2026' }
-]
+const aboutMetrics = impactMetrics
 
 const featuredMembers = computed(() => {
   const picks: TeamMemberDTO[] = []
@@ -231,7 +229,7 @@ usePageSeo(() => ({
                   <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-dark">{{ activeProduct.category }}</span>
                   <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" :class="statusClasses[activeProduct.status] || 'border-line-warm bg-white text-slate-600'">
                     <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                    {{ activeProduct.status }}
+                    {{ PLATFORM_STATUS_LABELS[activeProduct.status] || activeProduct.status }}
                   </span>
                 </div>
                 <h3 class="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[34px]">{{ activeProduct.name }}</h3>
@@ -265,14 +263,14 @@ usePageSeo(() => ({
       <div class="page-shell">
         <div v-reveal class="max-w-4xl">
           <p class="eyebrow-editorial">Cara Kami Bekerja</p>
-          <h2 id="process-title" class="section-title mt-4">Memahami. Membangun. Mengimplementasikan. Mengevaluasi.</h2>
+          <h2 id="process-title" class="section-title mt-4">Memahami. Merancang. Membangun. Menerapkan &amp; Mengukur.</h2>
         </div>
         <AboutProcess class="mt-12 lg:mt-16" />
       </div>
     </section>
 
     <!-- 05 — Impact -->
-    <section class="section-space bg-ivory" aria-labelledby="about-impact-title">
+    <section id="dampak" class="section-space scroll-mt-20 bg-ivory" aria-labelledby="about-impact-title">
       <div class="page-shell">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end lg:gap-16">
           <div v-reveal>
@@ -280,11 +278,11 @@ usePageSeo(() => ({
             <h2 id="about-impact-title" class="section-title mt-4 max-w-lg">Yang Kami Bangun Harus Memberi Dampak.</h2>
           </div>
           <p v-reveal="80" class="max-w-xl text-[16px] leading-[1.7] text-slate-600 lg:justify-self-end">
-            Angka historis dari presentasi transformasi digital, ditampilkan dengan periode yang jelas dan bukan sebagai data real-time.
+            Angka historis dari presentasi transformasi digital, ditampilkan dengan periode yang jelas dan bukan sebagai data waktu nyata.
           </p>
         </div>
 
-        <dl class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
+        <dl class="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
           <div v-for="(metric, index) in aboutMetrics" :key="metric.label" v-reveal="index * 80" class="border-t border-charcoal/15 pt-5">
             <dd class="metric-figure">{{ formatNumber(metric.value) }}<span v-if="metric.suffix" class="ml-0.5 text-[0.55em] text-gold-text">{{ metric.suffix }}</span></dd>
             <dt class="mt-3 text-[15px] font-semibold leading-5 text-charcoal">{{ metric.label }}</dt>
@@ -293,8 +291,8 @@ usePageSeo(() => ({
         </dl>
 
         <div v-reveal class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-charcoal/15 pt-5">
-          <p class="max-w-xl text-[12px] leading-5 text-slate-500">Sumber: presentasi Transformasi Digital UNU Yogyakarta. Bukan data real-time.</p>
-          <NuxtLink to="/#dampak" class="link-arrow">Lihat Dampak Transformasi <ArrowUpRight :size="14" aria-hidden="true" /></NuxtLink>
+          <p class="max-w-xl text-[12px] leading-5 text-slate-500">Sumber: presentasi Transformasi Digital UNU Yogyakarta. Bukan data waktu nyata.</p>
+          <NuxtLink to="/strategi-roadmap#roadmap-ke-nyata" class="link-arrow">Cara kami memverifikasi capaian <ArrowUpRight :size="14" aria-hidden="true" /></NuxtLink>
         </div>
       </div>
     </section>
@@ -326,7 +324,7 @@ usePageSeo(() => ({
           <div v-reveal>
             <p class="eyebrow-editorial !text-sage">Mulai dari kebutuhan Anda</p>
             <h2 id="about-cta-title" class="mt-4 max-w-2xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[2.5rem]">
-              Punya Kebutuhan Digital untuk Unit Anda?
+              Punya kebutuhan digital untuk unit Anda?
             </h2>
             <p class="mt-4 max-w-xl text-[16px] leading-[1.65] text-white/70">
               Mari diskusikan kebutuhan sistem dan layanan digital yang mendukung pekerjaan Anda.

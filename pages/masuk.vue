@@ -43,7 +43,7 @@ useSeoMeta({ title: 'Masuk', robots: 'noindex, nofollow' })
     <p class="text-[12px] font-semibold uppercase tracking-[0.15em] text-unu-green">Portal Layanan Digital</p>
     <h1 class="mt-3 text-[30px] font-bold leading-[1.2] tracking-[-0.03em] text-admin-text sm:text-[32px]">Selamat Datang</h1>
     <p class="mt-3 text-[15px] leading-[1.65] text-slate-500">
-      Masuk untuk mengelola layanan, memproses permohonan, dan mengelola konten website.
+      Masuk untuk mengelola layanan, memproses permohonan, dan mengelola konten situs web.
     </p>
 
     <div

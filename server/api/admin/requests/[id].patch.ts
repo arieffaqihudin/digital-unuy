@@ -229,7 +229,7 @@ export default defineEventHandler(async (event) => {
       heading: email.heading,
       reference: request.ticketNumber,
       preheader: `Pembaruan permohonan ${request.ticketNumber}.`,
-      bodyHtml: `${email.body}<p style="margin:24px 0;"><a href="${escapeHtml(destination)}" style="display:inline-block;background:#337449;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:700;">Buka Pelacakan Permohonan</a></p><p style="font-size:12px;color:#68625C;">Masukkan ID permohonan dan token akses yang Anda simpan saat pengajuan.</p>`
+      bodyHtml: `${email.body}<p style="margin:24px 0;"><a href="${escapeHtml(destination)}" style="display:inline-block;background:#337449;color:#fff;text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:700;">Buka Pelacakan Permohonan</a></p><p style="font-size:12px;color:#68625C;">Masukkan nomor tiket dan token akses yang Anda simpan saat pengajuan.</p>`
     })
     emailStatus = result.ok ? (result.simulated ? 'simulated' : 'sent') : 'failed'
   }

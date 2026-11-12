@@ -331,7 +331,7 @@ useSeoMeta({ title: 'Ekosistem Digital', robots: 'noindex, nofollow' })
   <div class="space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Konten Website</p>
+        <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Konten Situs Web</p>
         <h2 class="mt-2">Ekosistem Digital</h2>
         <p class="mt-1 text-[14px] text-admin-muted">Kelola produk, kategori, sasaran pengguna, modul, dan publikasi.</p>
       </div>
@@ -483,8 +483,8 @@ useSeoMeta({ title: 'Ekosistem Digital', robots: 'noindex, nofollow' })
         <section class="border-t border-admin-border pt-6">
           <h3 class="text-[14px] font-bold uppercase tracking-[0.12em] text-unu-green">Visual & publikasi</h3>
           <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <div class="sm:col-span-2"><label for="platform-thumbnail" class="admin-label">Screenshot utama (URL/path)</label><input id="platform-thumbnail" v-model="form.thumbnail" class="field-input" placeholder="/images/… atau https://…" maxlength="500" /><p class="field-help">Kosongkan untuk memakai fallback visual UNU.</p></div>
-            <div class="sm:col-span-2"><label for="platform-gallery" class="admin-label">Screenshot tambahan</label><textarea id="platform-gallery" v-model="form.galleryText" rows="2" class="field-input font-mono text-[13px]" placeholder="Satu URL/path per baris" /></div>
+            <div class="sm:col-span-2"><label for="platform-thumbnail" class="admin-label">Tangkapan layar utama (URL/path)</label><input id="platform-thumbnail" v-model="form.thumbnail" class="field-input" placeholder="/images/… atau https://…" maxlength="500" /><p class="field-help">Kosongkan untuk memakai fallback visual UNU.</p></div>
+            <div class="sm:col-span-2"><label for="platform-gallery" class="admin-label">Tangkapan layar tambahan</label><textarea id="platform-gallery" v-model="form.galleryText" rows="2" class="field-input font-mono text-[13px]" placeholder="Satu URL/path per baris" /></div>
             <SeoFields v-model="form.seo" :fallback-title="form.name" :fallback-description="form.description" :path="form.slug ? `/ekosistem-digital/${form.slug}` : '/ekosistem-digital/…'" />
             <label class="flex min-h-[48px] items-center justify-between gap-3 rounded-lg border border-admin-border px-4 text-[14px] font-medium"><span>Produk unggulan</span><input v-model="form.featured" type="checkbox" class="h-5 w-5 accent-unu-green" /></label>
             <label class="flex min-h-[48px] items-center justify-between gap-3 rounded-lg border border-admin-border px-4 text-[14px] font-medium"><span>Publikasikan</span><input v-model="form.published" type="checkbox" class="h-5 w-5 accent-unu-green" /></label>

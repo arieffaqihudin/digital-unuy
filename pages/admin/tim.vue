@@ -287,7 +287,7 @@ useSeoMeta({ title: 'Tim Kami', robots: 'noindex, nofollow' })
   <div class="space-y-5">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Konten Website</p>
+        <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Konten Situs Web</p>
         <h2 class="mt-2">Tim Kami</h2>
         <p class="mt-1 text-[14px] text-admin-muted">Kelola anggota, urutan, foto, dan publikasi.</p>
       </div>

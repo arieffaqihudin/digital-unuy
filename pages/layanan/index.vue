@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FilterX, Search } from 'lucide-vue-next'
+import { ArrowRight, FilterX, Search } from 'lucide-vue-next'
 import type { ServiceDTO, ServiceListResponse } from '~/shared/types'
 
 const search = ref('')
@@ -145,6 +145,20 @@ usePageSeo({
         </div>
 
         <Pagination v-if="totalPages > 1" :page="page" :total-pages="totalPages" class="mt-10" @update:page="page = $event" />
+
+        <div v-reveal class="mt-12 flex flex-col gap-6 rounded-2xl border border-line-warm bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p class="eyebrow-editorial">Kebutuhan khusus</p>
+            <h2 class="mt-3 text-[1.6rem] font-semibold leading-[1.25] tracking-[-0.025em]">Belum menemukan layanan yang sesuai?</h2>
+            <p class="mt-2 max-w-2xl text-[15px] leading-[1.7] text-slate-600">
+              Sampaikan kebutuhan sistem atau proses unit Anda melalui layanan pengembangan sistem informasi.
+            </p>
+          </div>
+          <AppButton to="/layanan/pengembangan-sistem-informasi" variant="secondary" size="lg" class="shrink-0">
+            Lihat Layanan Pengembangan
+            <template #right><ArrowRight :size="15" aria-hidden="true" /></template>
+          </AppButton>
+        </div>
       </div>
     </section>
   </div>

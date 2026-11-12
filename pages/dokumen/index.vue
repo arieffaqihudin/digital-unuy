@@ -68,13 +68,13 @@ usePageSeo({
 <template>
   <div>
     <PublicPageHeader
-      eyebrow="Knowledge Center"
+      eyebrow="Pusat Rujukan"
       title="Panduan & Dokumen"
       description="Rujukan resmi untuk memahami prosedur, persyaratan, dan kebijakan layanan digital universitas."
       :breadcrumbs="[{ label: 'Beranda', to: '/' }, { label: 'Panduan & Dokumen' }]"
     >
       <template #aside>
-        <p class="max-w-[250px] text-[14px] leading-5 text-slate-500">Hanya dokumen berstatus publik yang dapat diakses tanpa masuk.</p>
+        <p class="max-w-[250px] text-[14px] leading-5 text-slate-500">Gunakan versi terbaru sebagai rujukan saat menyiapkan permohonan layanan.</p>
       </template>
     </PublicPageHeader>
 
@@ -149,6 +149,16 @@ usePageSeo({
             </div>
 
             <Pagination v-if="totalPages > 1" :page="page" :total-pages="totalPages" class="mt-9" @update:page="page = $event" />
+
+            <div class="mt-10 flex flex-col gap-4 border-t border-line-warm pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p class="max-w-xl text-[14px] leading-6 text-slate-600">
+                Butuh layanan yang dijelaskan dalam dokumen ini? Mulai dari katalog layanan atau ajukan permohonan.
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <AppButton to="/layanan" variant="secondary" size="sm">Jelajahi Layanan</AppButton>
+                <NuxtLink to="/lacak" class="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-slate-500 transition hover:text-unu-green">Lacak Permohonan</NuxtLink>
+              </div>
+            </div>
           </div>
         </div>
       </div>

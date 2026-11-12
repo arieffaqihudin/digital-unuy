@@ -54,7 +54,7 @@ function addField() {
   local.value.push({
     key: '',
     type: 'text',
-    label: 'Field baru',
+    label: 'Kolom baru',
     placeholder: '',
     helpText: '',
     required: false,
@@ -70,7 +70,7 @@ function addField() {
 }
 
 function removeField(index: number) {
-  if (!window.confirm('Hapus field ini dari formulir? Data permohonan lama tetap aman karena menggunakan snapshot formulir.')) return
+  if (!window.confirm('Hapus kolom ini dari formulir? Data permohonan lama tetap aman karena menggunakan snapshot formulir.')) return
   local.value.splice(index, 1)
   reorder()
 }
@@ -129,11 +129,11 @@ const fieldTypeLabel = (type: FieldType) => FIELD_TYPES.find((item) => item.valu
         <p class="text-sm font-semibold">Formulir permohonan</p>
         <p class="mt-0.5 text-[14px] text-admin-muted">Perubahan konfigurasi membuat versi formulir baru. Permohonan lama tetap memakai snapshot saat diajukan.</p>
       </div>
-      <AppButton type="button" size="sm" variant="secondary" @click="addField"><template #left><Plus :size="14" /></template>Tambah Field</AppButton>
+      <AppButton type="button" size="sm" variant="secondary" @click="addField"><template #left><Plus :size="14" /></template>Tambah Kolom</AppButton>
     </div>
 
     <div v-if="!local.length" class="mt-3 rounded-xl border border-dashed border-admin-border p-8 text-center text-sm text-admin-muted">
-      Belum ada field. Tambahkan minimal satu field agar layanan dapat diaktifkan.
+      Belum ada kolom. Tambahkan minimal satu kolom agar layanan dapat diaktifkan.
     </div>
 
     <div class="mt-3 space-y-2">
@@ -147,13 +147,13 @@ const fieldTypeLabel = (type: FieldType) => FIELD_TYPES.find((item) => item.valu
           <GripVertical :size="15" class="text-admin-muted/40" aria-hidden="true" />
           <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-unu-green-soft text-[12px] font-bold">{{ index + 1 }}</span>
           <div class="min-w-0 flex-1">
-            <p class="truncate text-xs font-semibold">{{ field.label || 'Field tanpa label' }} <span v-if="field.required" class="text-red-700">*</span></p>
+            <p class="truncate text-xs font-semibold">{{ field.label || 'Kolom tanpa label' }} <span v-if="field.required" class="text-red-700">*</span></p>
             <p class="mt-0.5 truncate text-[12px] text-admin-muted">{{ fieldTypeLabel(field.type) }} · {{ field.key || 'key belum diisi' }}</p>
           </div>
           <div class="flex items-center gap-0.5" @click.prevent>
             <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-admin-muted hover:bg-slate-50 disabled:opacity-30" :disabled="index === 0" title="Naikkan" @click="move(index, -1)"><ArrowUp :size="13" /></button>
             <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-admin-muted hover:bg-slate-50 disabled:opacity-30" :disabled="index === local.length - 1" title="Turunkan" @click="move(index, 1)"><ArrowDown :size="13" /></button>
-            <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-red-600 hover:bg-red-50" title="Hapus field" @click="removeField(index)"><Trash2 :size="13" /></button>
+            <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-red-600 hover:bg-red-50" title="Hapus kolom" @click="removeField(index)"><Trash2 :size="13" /></button>
           </div>
           <ChevronDown :size="14" class="text-admin-muted transition group-open:rotate-180" aria-hidden="true" />
         </summary>
@@ -170,7 +170,7 @@ const fieldTypeLabel = (type: FieldType) => FIELD_TYPES.find((item) => item.valu
             <p v-else class="field-help">Dipakai sebagai nama data. Huruf kecil dan garis bawah.</p>
           </div>
           <div>
-            <label class="admin-label">Tipe field</label>
+            <label class="admin-label">Tipe kolom</label>
             <select v-model="field.type" class="field-input">
               <option v-for="type in FIELD_TYPES" :key="type.value" :value="type.value">{{ type.label }}</option>
             </select>

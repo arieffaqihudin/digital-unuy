@@ -16,10 +16,11 @@ const navigation = [
   {
     label: 'Informasi',
     to: '/tentang',
-    activeWhen: ['/tentang', '/tentang-kami', '/dokumen', '/publikasi'],
+    activeWhen: ['/tentang', '/tentang-kami', '/strategi-roadmap', '/dokumen', '/publikasi'],
     children: [
       { label: 'Tentang Kami', to: '/tentang' },
       { label: 'Tim Kami', to: '/tentang-kami/tim' },
+      { label: 'Strategi & Peta Jalan', to: '/strategi-roadmap' },
       { label: 'Dampak Transformasi', to: '/#dampak' },
       { label: 'Panduan & Dokumen', to: '/dokumen' },
       { label: 'Publikasi', to: '/publikasi' }
@@ -287,10 +288,10 @@ useHead(() => ({
                 <AppButton to="/lacak" variant="secondary" block @click="closeMobile">Lacak Permohonan</AppButton>
                 <AppButton to="/layanan" block @click="closeMobile">Ajukan Layanan</AppButton>
               </div>
-              <div class="mt-5 border-t border-line-warm pt-4">
+              <div v-if="settings.contactEmail || settings.contactPhone || settings.address" class="mt-5 border-t border-line-warm pt-4">
                 <p class="text-[12px] font-bold uppercase tracking-[0.16em] text-slate-400">Kontak</p>
                 <p v-if="settings.contactEmail" class="mt-2 break-all text-[14px] text-slate-600">{{ settings.contactEmail }}</p>
-                <p v-else class="mt-2 text-[14px] text-slate-500">Kontak resmi belum dikonfigurasi.</p>
+                <p v-if="settings.contactPhone" class="mt-2 text-[14px] text-slate-600">{{ settings.contactPhone }}</p>
               </div>
             </nav>
           </div>
@@ -327,11 +328,10 @@ useHead(() => ({
                 {{ social.label }}
               </a>
             </div>
-            <address class="mt-6 space-y-1.5 text-[13px] not-italic leading-6 text-white/50">
+            <address v-if="settings.address || settings.contactPhone || settings.contactEmail" class="mt-6 space-y-1.5 text-[13px] not-italic leading-6 text-white/50">
               <p v-if="settings.address">{{ settings.address }}</p>
               <p v-if="settings.contactPhone">{{ settings.contactPhone }}</p>
               <p v-if="settings.contactEmail"><a :href="`mailto:${settings.contactEmail}`" class="break-all transition hover:text-white">{{ settings.contactEmail }}</a></p>
-              <p v-if="!settings.address && !settings.contactPhone && !settings.contactEmail">Informasi kontak belum dikonfigurasi.</p>
             </address>
           </div>
 
@@ -339,8 +339,8 @@ useHead(() => ({
             <h2 class="text-[12px] font-bold uppercase tracking-[0.2em] text-sage">Portal</h2>
             <ul class="mt-3 text-[14px] text-white/65">
               <li><NuxtLink to="/layanan" class="inline-flex min-h-[44px] items-center transition hover:text-white">Katalog Layanan</NuxtLink></li>
-              <li><NuxtLink to="/layanan" class="inline-flex min-h-[44px] items-center transition hover:text-white">Ajukan Layanan</NuxtLink></li>
               <li><NuxtLink to="/lacak" class="inline-flex min-h-[44px] items-center transition hover:text-white">Lacak Permohonan</NuxtLink></li>
+              <li><NuxtLink to="/dokumen" class="inline-flex min-h-[44px] items-center transition hover:text-white">Panduan Layanan</NuxtLink></li>
             </ul>
           </div>
 
@@ -348,6 +348,7 @@ useHead(() => ({
             <h2 class="text-[12px] font-bold uppercase tracking-[0.2em] text-sage">Informasi</h2>
             <ul class="mt-3 text-[14px] text-white/65">
               <li><NuxtLink to="/tentang" class="inline-flex min-h-[44px] items-center transition hover:text-white">Tentang Kami</NuxtLink></li>
+              <li><NuxtLink to="/strategi-roadmap" class="inline-flex min-h-[44px] items-center transition hover:text-white">Strategi &amp; Peta Jalan</NuxtLink></li>
               <li><NuxtLink to="/ekosistem-digital" class="inline-flex min-h-[44px] items-center transition hover:text-white">Ekosistem Digital</NuxtLink></li>
               <li><NuxtLink to="/dokumen" class="inline-flex min-h-[44px] items-center transition hover:text-white">Panduan & Dokumen</NuxtLink></li>
               <li><NuxtLink to="/publikasi" class="inline-flex min-h-[44px] items-center transition hover:text-white">Publikasi</NuxtLink></li>
@@ -362,6 +363,9 @@ useHead(() => ({
           <p>© {{ new Date().getFullYear() }} {{ settings.universityName }}. Hak cipta dilindungi.</p>
           <div class="flex flex-wrap gap-4">
             <NuxtLink to="/dokumen" class="inline-flex min-h-[44px] items-center transition hover:text-white">Kebijakan & Panduan</NuxtLink>
+            <a href="https://unu-jogja.ac.id" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-1 transition hover:text-white">
+              Situs Universitas <ArrowUpRight :size="12" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

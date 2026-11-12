@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowUpRight } from 'lucide-vue-next'
+import { PLATFORM_STATUS_LABELS } from '~/shared/types'
 import type { DigitalPlatformDTO } from '~/shared/types'
 
 const props = withDefaults(defineProps<{ platform: DigitalPlatformDTO; index?: number; featured?: boolean }>(), {
@@ -33,7 +34,7 @@ const audienceLabel = computed(() => props.platform.audiences.slice(0, 2).join('
           :class="statusClasses[platform.status] || 'border-admin-border bg-slate-50 text-slate-600'"
         >
           <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-          {{ platform.status }}
+          {{ PLATFORM_STATUS_LABELS[platform.status] || platform.status }}
         </span>
       </div>
 

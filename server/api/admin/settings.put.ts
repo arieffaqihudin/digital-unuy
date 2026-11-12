@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
   const doc = settings || new SiteSetting({ key: 'global' })
   const text = (value: unknown, max = 300) => String(value || '').trim().slice(0, max)
 
-  doc.directorateName = text(body?.directorateName, 160) || 'Direktorat Tim Transformasi Digital'
+  doc.directorateName = text(body?.directorateName, 160) || 'Direktorat Transformasi Digital'
   doc.universityName = text(body?.universityName, 180) || 'Universitas Nahdlatul Ulama Yogyakarta'
   doc.tagline = text(body?.tagline, 200)
   doc.logoUrl = validateUrl(body?.logoUrl)

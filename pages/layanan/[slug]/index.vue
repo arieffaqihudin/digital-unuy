@@ -87,10 +87,6 @@ usePageSeo(() => {
                   <dt class="text-ink-muted">Estimasi waktu</dt>
                   <dd class="text-right font-semibold">{{ service.estimatedDuration || 'Sesuai kajian' }}</dd>
                 </div>
-                <div class="flex items-start justify-between gap-4 border-b border-line-warm pb-3">
-                  <dt class="text-ink-muted">Versi formulir</dt>
-                  <dd class="text-right font-semibold">{{ service.formVersion || 1 }}</dd>
-                </div>
                 <div class="flex items-start justify-between gap-4">
                   <dt class="text-ink-muted">Diperbarui</dt>
                   <dd class="text-right font-semibold">{{ formatDate(service.updatedAt) }}</dd>
@@ -108,7 +104,7 @@ usePageSeo(() => {
               <button v-else disabled class="mt-6 inline-flex min-h-[50px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-line-warm bg-ivory px-5 text-sm font-semibold text-ink-muted">
                 Pengajuan tidak tersedia
               </button>
-              <p class="mt-3 text-center text-[14px] leading-5 text-ink-muted">Tidak perlu membuat akun. Simpan ID permohonan setelah mengirim.</p>
+              <p class="mt-3 text-center text-[14px] leading-5 text-ink-muted">Tidak perlu membuat akun. Simpan nomor tiket setelah mengirim.</p>
             </div>
           </aside>
         </div>
@@ -192,7 +188,7 @@ usePageSeo(() => {
         <aside class="space-y-4 lg:sticky lg:top-36">
           <div class="rounded-2xl bg-charcoal p-5 text-white sm:p-6">
             <p class="eyebrow-light">Butuh bantuan?</p>
-            <p class="mt-3 text-sm leading-7 text-white/65">Jika persyaratan atau alur layanan belum jelas, sampaikan pertanyaan melalui kontak resmi direktorat.</p>
+            <p class="mt-3 text-sm leading-7 text-white/65">Jika persyaratan atau alur layanan belum jelas, mulai dari panduan layanan atau hubungi administrator direktorat.</p>
             <p v-if="settings.contactEmail" class="mt-3 break-all text-xs text-sage">{{ settings.contactEmail }}</p>
             <AppButton to="/dokumen" variant="light" size="sm" class="mt-5">Baca panduan</AppButton>
           </div>

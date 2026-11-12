@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FilterX } from 'lucide-vue-next'
+import { ArrowRight, FilterX } from 'lucide-vue-next'
 import type { DigitalPlatformDTO, PlatformCategoryDTO } from '~/shared/types'
 
 const route = useRoute()
@@ -70,9 +70,9 @@ const gridProducts = computed(() => {
 })
 
 usePageSeo({
-  title: 'Ekosistem Digital UNU Yogyakarta | Sistem & Platform Kampus',
+  title: 'Ekosistem Digital UNU Yogyakarta | Sistem & Produk Digital Kampus',
   description:
-    'Temukan sistem akademik, operasional, pengabdian, serta platform digital yang dikembangkan untuk mendukung aktivitas UNU Yogyakarta.',
+    'Temukan sistem akademik, operasional, pengabdian, serta produk digital yang dikembangkan untuk mendukung aktivitas UNU Yogyakarta.',
   breadcrumbs: [{ name: 'Beranda', to: '/' }, { name: 'Ekosistem Digital', to: '/ekosistem-digital' }]
 })
 </script>
@@ -80,7 +80,7 @@ usePageSeo({
 <template>
   <div>
     <PublicPageHeader
-      eyebrow="Platform & Sistem"
+      eyebrow="Produk &amp; Sistem"
       title="Ekosistem Digital UNU Yogyakarta"
       description="Berbagai sistem yang saling terhubung untuk mendukung akademik, operasional, pengabdian, dan pengelolaan universitas."
       :breadcrumbs="[{ label: 'Beranda', to: '/' }, { label: 'Ekosistem Digital' }]"
@@ -161,6 +161,29 @@ usePageSeo({
         </template>
 
         <Pagination v-if="totalPages > 1" :page="page" :total-pages="totalPages" class="mt-10" @update:page="page = $event" />
+      </div>
+    </section>
+
+    <section class="section-space bg-ivory" aria-labelledby="ecosystem-cta-title">
+      <div class="page-shell">
+        <div v-reveal class="grid gap-8 rounded-2xl border border-line-warm bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
+          <div>
+            <p class="eyebrow-editorial">Kebutuhan khusus</p>
+            <h2 id="ecosystem-cta-title" class="mt-3 text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.03em] sm:text-[2rem]">
+              Butuh produk digital untuk unit Anda?
+            </h2>
+            <p class="mt-3 max-w-xl text-[15px] leading-[1.7] text-slate-600">
+              Sampaikan kebutuhan dan prosesnya. Kami akan menilai apakah dapat diselesaikan dengan produk yang sudah ada atau memerlukan pengembangan baru.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2 sm:flex-row lg:flex-col">
+            <AppButton to="/layanan" size="lg">
+              Ajukan Layanan
+              <template #right><ArrowRight :size="15" aria-hidden="true" /></template>
+            </AppButton>
+            <AppButton to="/dokumen" variant="secondary">Baca panduan</AppButton>
+          </div>
+        </div>
       </div>
     </section>
   </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import { PLATFORM_STATUS_LABELS } from '~/shared/types'
 import type { DigitalPlatformDTO, PlatformCategoryDTO } from '~/shared/types'
 
 const props = defineProps<{ platforms: DigitalPlatformDTO[]; categories: PlatformCategoryDTO[] }>()
@@ -62,7 +63,7 @@ const onTouchEnd = (event: TouchEvent) => {
       <HomeSectionHead
         eyebrow="Ekosistem Digital"
         title="Produk digital yang dibangun untuk kampus."
-        description="Ekosistem digital UNU dikelompokkan ke dalam empat kategori utama agar lebih mudah dipahami dan dijelajahi."
+        description="Ekosistem digital UNU dikelompokkan ke dalam kategori utama agar lebih mudah dipahami dan dijelajahi."
         title-id="ecosystem-title"
       >
         <template #action>
@@ -162,7 +163,7 @@ const onTouchEnd = (event: TouchEvent) => {
                   <span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold-dark">{{ current.category }}</span>
                   <span class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" :class="statusClasses[current.status] || 'border-admin-border bg-slate-50 text-slate-600'">
                     <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                    {{ current.status }}
+                    {{ PLATFORM_STATUS_LABELS[current.status] || current.status }}
                   </span>
                 </div>
                 <h3 class="mt-4 text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-[34px]">{{ current.name }}</h3>

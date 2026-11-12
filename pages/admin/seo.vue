@@ -57,7 +57,7 @@ useSeoMeta({ title: 'SEO & Indexing', robots: 'noindex, nofollow' })
     <div>
       <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-unu-green">Administrasi</p>
       <h2 class="mt-2 text-2xl font-semibold tracking-tight">SEO &amp; Indexing</h2>
-      <p class="mt-1 text-sm text-admin-muted">Pengaturan bawaan untuk tampilan website di mesin pencari dan saat dibagikan.</p>
+      <p class="mt-1 text-sm text-admin-muted">Pengaturan bawaan untuk tampilan situs web di mesin pencari dan saat dibagikan.</p>
     </div>
 
     <div class="rounded-xl border border-admin-border bg-white p-5">

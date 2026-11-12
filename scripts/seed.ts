@@ -167,7 +167,7 @@ await SiteSetting.findOneAndUpdate(
   {
     $set: {
       key: 'global',
-      directorateName: 'Direktorat Tim Transformasi Digital',
+      directorateName: 'Direktorat Transformasi Digital',
       universityName: 'Universitas Nahdlatul Ulama Yogyakarta',
       tagline: 'Satu pintu layanan digital kampus',
       logoUrl: '',
@@ -199,14 +199,14 @@ await Page.findOneAndUpdate(
   { slug: 'tentang-kami' },
   {
     $set: {
-      title: 'Direktorat Tim Transformasi Digital',
+      title: 'Direktorat Transformasi Digital',
       slug: 'tentang-kami',
       excerpt:
         'Mendorong transformasi digital UNU Yogyakarta melalui tata kelola yang tertib, integrasi sistem dan data, serta layanan digital yang berorientasi pada kebutuhan sivitas akademika.',
       content: markdownToSafeHtml(`
 ## Peran dan fokus kerja
 
-Direktorat Tim Transformasi Digital berperan mendorong pemanfaatan teknologi informasi secara terencana di lingkungan Universitas Nahdlatul Ulama Yogyakarta. Fokus kerja diarahkan pada tata kelola teknologi informasi, digitalisasi proses bisnis, integrasi sistem dan data, pengembangan sistem informasi, infrastruktur layanan digital, serta pendampingan transformasi bagi unit kerja.
+Direktorat Transformasi Digital berperan mendorong pemanfaatan teknologi informasi secara terencana di lingkungan Universitas Nahdlatul Ulama Yogyakarta. Fokus kerja diarahkan pada tata kelola teknologi informasi, digitalisasi proses bisnis, integrasi sistem dan data, pengembangan sistem informasi, infrastruktur layanan digital, serta pendampingan transformasi bagi unit kerja.
 
 Transformasi dijalankan secara bertahap dengan menempatkan kebutuhan pengguna sebagai titik awal. Setiap inisiatif diharapkan memiliki tujuan yang jelas, pemilik proses, dan ukuran keberhasilan yang dapat ditinjau bersama.
 
@@ -221,9 +221,9 @@ Transformasi dijalankan secara bertahap dengan menempatkan kebutuhan pengguna se
 
 Halaman ini tidak memuat struktur organisasi, nama pimpinan, atau mandat formal yang belum diverifikasi. Informasi resmi akan diperbarui melalui pengelolaan konten yang sah.
 `),
-      seoTitle: 'Tentang Direktorat Tim Transformasi Digital',
+      seoTitle: 'Tentang Direktorat Transformasi Digital',
       seoDescription:
-        'Peran Direktorat Tim Transformasi Digital UNU Yogyakarta dalam tata kelola TI, integrasi data, dan layanan digital.',
+        'Peran Direktorat Transformasi Digital UNU Yogyakarta dalam tata kelola TI, integrasi data, dan layanan digital.',
       published: true,
       isSeedData: true
     }
@@ -322,7 +322,7 @@ const serviceDefinitions = [
     shortDescription: 'Permohonan domain, subdomain, atau sumber daya server untuk kebutuhan unit kerja.',
     description:
       'Permohonan penyediaan domain/subdomain dan/atau sumber daya server. Seluruh permintaan tetap melalui kajian dan persetujuan administrator.',
-    targetUsers: ['Unit kerja', 'Fakultas', 'Pengelola website atau aplikasi'],
+    targetUsers: ['Unit kerja', 'Fakultas', 'Pengelola situs web atau aplikasi'],
     requirements: [
       'Tujuan penggunaan dan penanggung jawab dijelaskan.',
       'Nama domain mengikuti ketentuan penamaan institusi.',
@@ -360,7 +360,7 @@ const serviceDefinitions = [
     featured: true,
     shortDescription: 'Bantuan akun, pemulihan akses, perubahan layanan, konfigurasi, dan permasalahan Google Workspace.',
     description:
-      'Layanan dukungan Google Workspace untuk sivitas dan unit kerja. Field tambahan menyesuaikan jenis permintaan yang dipilih.',
+      'Layanan dukungan Google Workspace untuk sivitas dan unit kerja. Kolom tambahan menyesuaikan jenis permintaan yang dipilih.',
     targetUsers: ['Dosen', 'Tenaga kependidikan', 'Mahasiswa', 'Unit kerja'],
     requirements: [
       'Pemohon memiliki akun institusi yang terkait.',
@@ -473,24 +473,24 @@ const serviceDefinitions = [
     ]
   },
   {
-    name: 'Website Unit Kerja',
+    name: 'Situs Web Unit Kerja',
     slug: 'website-unit-kerja',
     category: 'Sistem Informasi',
     icon: 'globe',
     order: 7,
     featured: false,
-    shortDescription: 'Permohonan pembuatan atau pengembangan website resmi unit kerja.',
+    shortDescription: 'Permohonan pembuatan atau pengembangan situs web resmi unit kerja.',
     description:
-      'Layanan permohonan website unit kerja. Kebutuhan fitur, pengelola konten, dan tujuan website akan dikaji sebelum pengembangan dilakukan.',
+      'Layanan permohonan situs web unit kerja. Kebutuhan fitur, pengelola konten, dan tujuan situs akan dikaji sebelum pengembangan dilakukan.',
     targetUsers: ['Fakultas', 'Program studi', 'Unit kerja', 'Lembaga'],
     requirements: [
       'Unit pemohon dan penanggung jawab konten jelas.',
-      'Tujuan website dijelaskan.',
+      'Tujuan situs web dijelaskan.',
       'Kebutuhan fitur sesuai dengan kapasitas pengelolaan.'
     ],
-    requiredDocuments: ['Dokumen kebutuhan website', 'Struktur konten awal (opsional)'],
+    requiredDocuments: ['Dokumen kebutuhan situs web', 'Struktur konten awal (opsional)'],
     procedure: [
-      'Ajukan kebutuhan website.',
+      'Ajukan kebutuhan situs web.',
       'Petugas melakukan kajian dan koordinasi desain.',
       'Website dikembangkan dan diuji.',
       'Unit kerja menerima pelatihan pengelolaan konten.'
@@ -498,10 +498,10 @@ const serviceDefinitions = [
     estimatedDuration: '14–30 hari kerja',
     fields: [
       field('unit_pemohon', 'Unit pemohon', 'text', true, { maxLength: 160 }),
-      field('jenis_website', 'Jenis website', 'select', true, {
-        options: options(['website_unit', 'program_studi', 'lembaga', 'lainnya'])
+      field('jenis_website', 'Jenis situs web', 'select', true, {
+        options: options(['situs_web_unit', 'program_studi', 'lembaga', 'lainnya'])
       }),
-      field('tujuan_website', 'Tujuan website', 'textarea', true, { maxLength: 3000 }),
+      field('tujuan_website', 'Tujuan situs web', 'textarea', true, { maxLength: 3000 }),
       field('penanggung_jawab_konten', 'Penanggung jawab konten', 'text', true, { maxLength: 160 }),
       field('kebutuhan_fitur', 'Kebutuhan fitur', 'textarea', true, { maxLength: 4000 }),
       upload('dokumen_pendukung', 'Dokumen pendukung', false, requiredAcceptedMimes)
@@ -639,11 +639,11 @@ Portal layanan digital mencoba menyatukan titik-titik tersebut. Pengguna tidak p
 
 ## Status yang tidak ambigu
 
-Setiap permohonan memiliki status utama dan, bila diperlukan, substatus. Catatan internal petugas dipisahkan dari komunikasi yang ditujukan kepada pemohon. Perubahan status tercatat pada timeline.
+Setiap permohonan memiliki status utama dan, bila diperlukan, substatus. Catatan internal petugas dipisahkan dari komunikasi yang ditujukan kepada pemohon. Perubahan status tercatat pada riwayat status.
 
-## Data contoh
+## Yang perlu dijaga
 
-Artikel ini merupakan bagian dari seed development dan bukan publikasi resmi. Konten produksi harus diperbarui melalui CMS.`,
+Alur yang jelas membantu pengguna dan petugas bekerja dengan ekspektasi yang sama: status yang terbaca, komunikasi yang tercatat, dan keputusan yang dapat ditelusuri.`,
     categoryOrder: 1
   },
   {
@@ -660,9 +660,9 @@ Sebelum integrasi dikerjakan, perlu dipastikan data apa yang dibutuhkan, untuk t
 
 Pengajuan integrasi melalui portal tidak berarti akses data langsung diberikan. Persetujuan pemilik data dan kajian teknis tetap diperlukan.
 
-## Catatan pengembangan
+## Kesimpulan
 
-Artikel ini adalah data contoh pengembangan. Jangan menganggapnya sebagai kebijakan resmi universitas.`,
+Integrasi yang baik tidak hanya menyambungkan sistem, tetapi juga menegaskan kewenangan, tujuan, dan tanggung jawab atas data. Catatan ini bersifat pengantar, bukan pengganti kebijakan resmi universitas.`,
     categoryOrder: 2
   },
   {
@@ -681,7 +681,7 @@ Tautan pelacakan dapat membuka data permohonan. Simpan dan gunakan secara pribad
 
 ## Alternatif
 
-Pemohon tidak perlu membuat akun. Simpan ID permohonan dan token akses untuk membuka halaman Lacak Permohonan.`,
+Pemohon tidak perlu membuat akun. Simpan nomor tiket dan token akses untuk membuka halaman Lacak Permohonan.`,
     categoryOrder: 3
   }
 ]
@@ -696,7 +696,7 @@ for (const definition of articleDefinitions) {
         content: markdownToSafeHtml(definition.content),
         thumbnail: '',
         category: definition.category,
-        author: 'Direktorat Tim Transformasi Digital',
+        author: 'Direktorat Transformasi Digital',
         publishedAt: new Date(now.getTime() - definition.categoryOrder * 86400000),
         status: 'published',
         isSeedData: true
@@ -807,11 +807,11 @@ const documentDefinitions = [
     ]
   },
   {
-    title: 'Formulir Checklist Kebutuhan Integrasi',
+    title: 'Formulir Daftar Periksa Kebutuhan Integrasi',
     slug: 'formulir-checklist-kebutuhan-integrasi',
     category: 'Formulir',
     description:
-      'Checklist contoh untuk membantu unit kerja menyiapkan informasi sebelum mengajukan integrasi sistem.',
+      'Daftar periksa contoh untuk membantu unit kerja menyiapkan informasi sebelum mengajukan integrasi sistem.',
     version: '1.0',
     services: ['integrasi-sistem-dan-data'],
     lines: [

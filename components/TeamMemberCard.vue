@@ -22,9 +22,10 @@ const initials = computed(() =>
         loading="lazy"
         class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.015]"
       />
-      <div v-else class="flex h-full flex-col items-center justify-center gap-3 text-center">
-        <span class="grid h-14 w-14 place-items-center rounded-full bg-ivory/80 text-xl font-bold text-unu-green">{{ initials || 'TD' }}</span>
-        <span class="px-4 text-[12px] font-medium text-slate-500">Foto belum tersedia</span>
+      <div v-else class="relative flex h-full flex-col items-center justify-center gap-4 overflow-hidden p-4 text-center">
+        <span class="pointer-events-none absolute inset-0 public-grid-pattern opacity-40" aria-hidden="true" />
+        <span class="relative grid h-16 w-16 place-items-center rounded-full border border-unu-green/20 bg-ivory/90 text-xl font-bold tracking-[-0.02em] text-unu-green">{{ initials || 'TD' }}</span>
+        <span class="relative text-[10px] font-semibold uppercase leading-4 tracking-[0.16em] text-slate-500">Tim Transformasi Digital</span>
       </div>
     </div>
     <div class="pt-4">

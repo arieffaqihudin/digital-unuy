@@ -33,6 +33,7 @@ export default defineEventHandler(async (event) => {
   const entries: Entry[] = [
     { loc: '/' },
     { loc: '/tentang' },
+    { loc: '/strategi-roadmap' },
     { loc: '/ekosistem-digital' },
     { loc: '/layanan' },
     { loc: '/tentang-kami/tim' },
